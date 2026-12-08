@@ -1,0 +1,8 @@
+{
+  "within_drop": {"status": "within_strata_drop", "baseline": [1200, 1200, 600], "current": [1200, 1200, 450], "delta_pp": -12.5, "within_pp": -12.5, "mix_pp": 0, "lead_language": "python"},
+  "mix_shift": {"status": "mix_driven_drop", "baseline": [1200, 1200, 744], "current": [1200, 1200, 456], "delta_pp": -24, "within_pp": 0, "mix_pp": -24},
+  "mixed": {"status": "mixed_drop", "baseline": [1200, 1200, 744], "current": [1200, 1200, 396], "delta_pp": -29, "within_pp": -12.5, "mix_pp": -16.5, "lead_language": "python"},
+  "missing_outcomes": {"status": "telemetry_gap", "baseline": [1200, 1200, 600], "current": [1200, 792, null]},
+  "stable": {"status": "no_material_drop", "baseline": [1200, 1200, 600], "current": [1200, 1200, 600], "delta_pp": 0},
+  "no_overlap": {"status": "limited_overlap", "baseline": [600, 600, 420], "current": [600, 600, 180], "delta_pp": -40}
+}

@@ -1,0 +1,20 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -v
+      - run: python -m review_quality evaluate
+      - run: |
+          python -m review_quality generate
+          git diff --exit-code -- data
+          python -m review_quality build --db demo.sqlite
+          python -m review_quality investigate --db demo.sqlite | diff - examples/within_drop.md
+          python -m review_quality investigate --db demo.sqlite --scenario missing_outcomes | diff - examples/missing_outcomes.md
